@@ -1,0 +1,6 @@
+{
+  "name": "Nordsø-Festival",
+  "description": "Mobil-app for Nordsø-Festivalen av Eurotourist.no med program, pålogging for korps, push-varsler og administrator-chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

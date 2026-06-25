@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Event",
+      "description": "An event/concert in the festival program",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the event" },
+        "day": { "type": "string", "enum": ["Torsdag", "Fredag", "Lørdag", "Søndag"], "description": "The day of the event" },
+        "time": { "type": "string", "description": "The time range of the event, e.g. 14:00 - 15:30" },
+        "title": { "type": "string", "description": "The title of the concert or event" },
+        "description": { "type": "string", "description": "Detailed description of the event" },
+        "location": { "type": "string", "description": "Where the event takes place" },
+        "type": { "type": "string", "enum": ["concert", "parade", "ceremony", "social", "other"], "description": "The category of the event" },
+        "bands": { "type": "array", "description": "Array of band IDs performing in this event" }
+      },
+      "required": ["id", "day", "time", "title", "location", "type"]
+    },
+    "Band": {
+      "title": "Band",
+      "description": "A registered band/korps/orchestra",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the band" },
+        "name": { "type": "string", "description": "The name of the band" },
+        "origin": { "type": "string", "description": "Country or city of origin" },
+        "memberCount": { "type": "number", "description": "Number of members in the band" },
+        "contactPerson": { "type": "string", "description": "Name of contact person" },
+        "phone": { "type": "string", "description": "Phone number of contact person" },
+        "email": { "type": "string", "description": "Email address of contact person" },
+        "category": { "type": "string", "description": "The type of music group, e.g. Janitsjar, Skolekorps, Brass Band, Kor" },
+        "about": { "type": "string", "description": "Information about the band" },
+        "accessCode": { "type": "string", "description": "Unique access code for logging in" },
+        "logoUrl": { "type": "string", "description": "URL to the band's logo" }
+      },
+      "required": ["id", "name", "accessCode", "contactPerson"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message in communication between a band and the admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Message ID" },
+        "senderId": { "type": "string", "description": "The ID of the sender (either band ID or 'admin')" },
+        "senderName": { "type": "string", "description": "Name of the sender to display" },
+        "text": { "type": "string", "description": "The text content of the message" },
+        "timestamp": { "type": "string", "description": "ISO string timestamp" }
+      },
+      "required": ["id", "senderId", "senderName", "text", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A push alert or announcement sent by administrator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Notification ID" },
+        "title": { "type": "string", "description": "The title of the notification" },
+        "message": { "type": "string", "description": "The content of the notification" },
+        "timestamp": { "type": "string", "description": "ISO string timestamp" },
+        "targetBandId": { "type": "string", "description": "Target group: 'all' or a specific band ID" }
+      },
+      "required": ["id", "title", "message", "timestamp", "targetBandId"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Festival schedule and program events"
+    },
+    "/bands/{bandId}": {
+      "schema": "Band",
+      "description": "Registered bands and login codes"
+    },
+    "/bands/{bandId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages with administrator for a specific band"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Push announcements sent to bands"
+    }
+  }
+}

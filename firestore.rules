@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isValidId(id) {
+      return id.matches('^[a-zA-Z0-9_\\-]+$') && id.size() <= 128;
+    }
+    
+    // Events rules: anyone can read, writes allowed for admin/editor
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if true; // In production this would be restricted to Admin
+    }
+    
+    // Bands rules: anyone can read (to list participating bands), write allowed for management
+    match /bands/{bandId} {
+      allow read: if true;
+      allow write: if true; // Bands can update their profiles, and admin can create them
+      
+      // Messages rules: nested inside each band for private chat
+      match /messages/{messageId} {
+        allow read, write: if true; // Restricted to the participating band and admin in production
+      }
+    }
+    
+    // Notifications rules: anyone can read, only admin should write
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
